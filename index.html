@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>paranoya</title>
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #e0e0e0;
+            --text-dim: #888888;
+            --accent-color: #ff3333;
+            --card-bg: #0a0a0a;
+            --border-radius: 16px;
+            --font-main: 'Consolas', 'Monaco', 'Courier New', monospace;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 40px 20px;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo-svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: normal;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .tagline {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .status-banner {
+            color: var(--text-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 50px;
+            background: rgba(255, 51, 51, 0.05);
+            font-size: 0.85rem;
+        }
+
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 80px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #1a1a1a;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #333;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.02);
+        }
+
+        .card-number {
+            color: var(--accent-color);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+        .card p {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .team-section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #1a1a1a;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .team-list {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--card-bg);
+            padding: 15px 25px 15px 15px;
+            border-radius: 50px;
+            border: 1px solid #1a1a1a;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .team-member:hover {
+            border-color: #333;
+            background: #0f0f0f;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #222;
+            object-fit: cover;
+        }
+
+        .member-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .member-name {
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .member-role {
+            color: var(--text-dim);
+            font-size: 0.75rem;
+        }
+
+        .disclaimer {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid #1a1a1a;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .disclaimer p {
+            margin-bottom: 15px;
+        }
+
+        .highlight-red {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .team-member { width: 100%; border-radius: var(--border-radius); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <svg class="logo-svg" viewBox="0 0 1440 1440" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M240.661 1066.22C240.661 1066.22 298.069 893.579 385.161 896.222C462.415 898.566 446.712 1029.97 523.621 1037.64C609.265 1046.17 606.594 895.701 692.661 896.222C778.111 896.739 774.242 1040.78 859.636 1037.64C941.526 1034.62 932.947 902.386 1014.66 896.222C1111.93 888.884 1197.66 1066.22 1197.66 1066.22" stroke="white" stroke-width="100"/>
+                <path d="M340.274 338.974C318.245 363.991 296.217 389.009 274.188 414.026C281.614 419.176 289.009 424.362 296.373 429.583C371.489 482.832 443.408 539.713 512.129 600.225C513.563 601.488 514.995 602.753 516.424 604.021L535.601 547.194C467.645 551.786 399.382 552.054 330.811 547.996C321.773 547.461 312.73 546.851 303.681 546.166C306.048 579.415 308.414 612.664 310.78 645.913C319.641 643.954 328.506 642.069 337.377 640.26C404.683 626.531 472.296 617.128 540.217 612.05L617.733 606.351L559.394 555.223C557.955 553.965 556.519 552.705 555.085 551.442C486.363 490.93 420.839 426.787 358.513 359.013C352.402 352.368 346.323 345.689 340.274 338.974Z" fill="white"/>
+                <path d="M1099.3 336.395C1121.27 361.465 1143.24 386.535 1165.21 411.605C1157.77 416.734 1150.37 421.899 1143 427.098C1067.79 480.132 995.779 536.805 926.952 597.116C925.55 598.345 924.15 599.576 922.751 600.81L903.064 543.896C971.095 547.301 1039.36 546.371 1107.85 541.105C1116.87 540.411 1125.9 539.642 1134.93 538.798C1133.15 572.084 1131.37 605.369 1129.58 638.655C1120.69 636.851 1111.8 635.123 1102.91 633.47C1035.37 620.918 967.593 612.703 899.587 608.823L819.763 604.371L879.9 551.909C881.307 550.685 882.712 549.458 884.114 548.229C952.941 487.918 1018.58 423.968 1081.03 356.379C1087.15 349.753 1093.24 343.091 1099.3 336.395Z" fill="white"/>
+            </svg>
+            <h1>paranoya</h1>
+            <p class="tagline">secure. decentralized. protocol.</p>
+        </header>
+
+        <section class="concepts-grid">
+            <div class="card">
+                <span class="card-number">00</span>
+                <h3>decentralized server</h3>
+                <p>no single point of failure. you rent a server, follow a simple guide, and run it yourself. you own your infrastructure.</p>
+            </div>
+            
+            <div class="card">
+                <span class="card-number">01</span>
+                <h3>minimal trust</h3>
+                <p>the server calculates connections but knows nothing about you. no names, no avatars, no personal data.</p>
+            </div>
+
+            <div class="card">
+                <span class="card-number">02</span>
+                <h3>no registration</h3>
+                <p>no sms. no email. the system handles it. account recovery relies solely on seed phrases. write them down and guard them with your life.</p>
+            </div>
+
+            <div class="card">
+                <span class="card-number">03</span>
+                <h3>social graph zero</h3>
+                <p>you have no permanent global id. in every chat, you are a new identity. users cannot build a social graph around you.</p>
+            </div>
+
+            <div class="card">
+                <span class="card-number">04</span>
+                <h3>E2EE by default</h3>
+                <p>end-to-end encryption always on. messages can only be read by the sender and the recipient(s).</p>
+            </div>
+
+            <div class="card">
+                <span class="card-number">05</span>
+                <h3>ephemeral storage</h3>
+                <p>the server won't keep messages forever. they are automatically and completely wiped after a user-defined period.</p>
+            </div>
+        </section>
+
+        <section class="status-section">
+            <div class="status-banner">
+                warning: project is currently in super early development. logic and structure planning phase. no release date.
+            </div>
+        </section>
+
+        <section class="team-section">
+            <h2 class="section-title">contributors</h2>
+            <div class="team-list">
+                <a href="https://github.com/okw-y" target="_blank" class="team-member">
+                    <img src="https://github.com/okw-y.png" alt="okw-y" class="avatar">
+                    <div class="member-info">
+                        <span class="member-name">okw-y</span>
+                        <span class="member-role">lead developer</span>
+                    </div>
+                </a>
+                
+                <a href="https://github.com/beduan" target="_blank" class="team-member">
+                    <img src="https://github.com/beduan.png" alt="beduan" class="avatar">
+                    <div class="member-info">
+                        <span class="member-name">beduan</span>
+                        <span class="member-role">developer</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <footer class="disclaimer">
+            <p>
+                <span class="highlight-red">notice for authorities:</span> do not contact us regarding user data.
+            </p>
+            <p>
+                we are merely developers of a data transfer protocol and the associated tools. we do not host, own, or have access to any servers running this software. we cannot identify server hosts, we cannot provide encryption keys, and we do not possess any chat logs. 
+            </p>
+            <p>
+                paranoya &copy; 2026
+            </p>
+        </footer>
+    </div>
+
+</body>
+</html>
